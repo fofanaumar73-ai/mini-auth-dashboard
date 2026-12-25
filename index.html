@@ -1,1 +1,1269 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101e2c">
+<title>PipeCraft | Professional Plumbing</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #101e2c;
+    --navy-light: #1c3042;
+    --copper: #d99a62;
+    --cream: #f7f5f0;
+    --white: #ffffff;
+    --muted: #8b96a1;
+    --danger: #d94f4f;
+    --success: #258a65;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+#app {
+    min-height: 100vh;
+}
+
+/* AUTHENTICATION LAYOUT */
+
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--white);
+    overflow: hidden;
+}
+
+.visual-panel {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    background: var(--navy);
+    color: white;
+}
+
+.visual-panel img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    inset: 0;
+    animation: imageReveal 1.2s ease;
+}
+
+.visual-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(9,20,30,.35),
+        rgba(9,20,30,.28) 35%,
+        rgba(9,20,30,.92)
+    );
+}
+
+.visual-content {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 48px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: var(--copper);
+    display: grid;
+    place-items: center;
+    color: var(--navy);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.brand-name span {
+    color: var(--copper);
+}
+
+.visual-caption {
+    max-width: 490px;
+    margin-bottom: 55px;
+    animation: slideUp .8s ease;
+}
+
+.visual-caption .eyebrow {
+    color: var(--copper);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.visual-caption h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(34px, 4vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+}
+
+.visual-caption p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: rgba(255,255,255,.77);
+    max-width: 400px;
+}
+
+.trust-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,.85);
+    font-size: 12px;
+    margin-top: 32px;
+}
+
+.trust-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--copper);
+    border-radius: 50%;
+}
+
+/* FORM PANEL */
+
+.form-panel {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 9%;
+    background: #fff;
+    position: relative;
+}
+
+.form-content {
+    width: 100%;
+    max-width: 430px;
+    animation: slideUp .7s ease;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+.form-topline {
+    color: var(--copper);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.form-content h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.form-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: #253647;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.form-group input {
+    width: 100%;
+    height: 53px;
+    padding: 0 16px;
+    border: 1px solid #e5e9ed;
+    border-radius: 10px;
+    background: #fafbfc;
+    color: var(--navy);
+    outline: none;
+    font-size: 14px;
+    transition: .3s ease;
+}
+
+.form-group input::placeholder {
+    color: #aab2ba;
+}
+
+.form-group input:focus {
+    border-color: var(--copper);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(217,154,98,.12);
+}
+
+.form-group input.invalid {
+    border-color: var(--danger);
+}
+
+.error {
+    display: block;
+    min-height: 0;
+    color: var(--danger);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.password-wrap input {
+    padding-right: 75px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #8b96a1;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.toggle-password:hover {
+    color: var(--copper);
+}
+
+.primary-btn {
+    width: 100%;
+    height: 55px;
+    border: none;
+    border-radius: 10px;
+    background: var(--navy);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 8px;
+    transition: .3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.primary-btn:hover {
+    background: #233d53;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(16,30,44,.18);
+}
+
+.primary-btn:active {
+    transform: scale(.98);
+}
+
+.form-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 27px;
+}
+
+.form-footer button {
+    background: none;
+    border: none;
+    color: #bd7943;
+    font-weight: 800;
+    margin-left: 4px;
+}
+
+.form-footer button:hover {
+    text-decoration: underline;
+}
+
+.form-note {
+    text-align: center;
+    color: #a3abb3;
+    font-size: 11px;
+    margin-top: 38px;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    min-height: 100vh;
+    background: #f4f6f8;
+    animation: fadeIn .5s ease;
+}
+
+.topbar {
+    height: 80px;
+    background: white;
+    border-bottom: 1px solid #e9edf0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+}
+
+.topbar .brand-name {
+    color: var(--navy);
+}
+
+.logout-btn {
+    padding: 11px 20px;
+    background: #fff4ed;
+    border: 1px solid #f1ddcd;
+    color: #b66b39;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.logout-btn:hover {
+    background: #f6e5d7;
+    transform: translateY(-2px);
+}
+
+.dashboard-main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.welcome-banner {
+    background: linear-gradient(120deg, #101e2c, #25435a);
+    color: white;
+    border-radius: 18px;
+    padding: 50px;
+    position: relative;
+    overflow: hidden;
+    animation: slideUp .6s ease;
+}
+
+.welcome-banner::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    right: -50px;
+    top: -120px;
+    box-shadow: 0 0 0 35px rgba(255,255,255,.025),
+                0 0 0 70px rgba(255,255,255,.025);
+}
+
+.welcome-banner small {
+    color: var(--copper);
+    letter-spacing: 2px;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.welcome-banner h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 38px;
+    margin: 15px 0;
+    letter-spacing: -1px;
+}
+
+.welcome-banner p {
+    color: #c4d0da;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 28px;
+}
+
+.dashboard-card {
+    background: white;
+    border: 1px solid #e9edf0;
+    padding: 28px;
+    border-radius: 14px;
+    transition: .3s ease;
+    animation: slideUp .8s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(16,30,44,.07);
+}
+
+.card-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #fff1e5;
+    display: grid;
+    place-items: center;
+    color: #b66b39;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.dashboard-card h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.dashboard-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.dashboard-bottom {
+    margin-top: 25px;
+    padding: 25px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #e9edf0;
+}
+
+.dashboard-bottom h3 {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.dashboard-bottom p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ANIMATIONS */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes imageReveal {
+    from {
+        opacity: .4;
+        transform: scale(1.06);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 900px) {
+    .auth-page {
+        grid-template-columns: .85fr 1fr;
+    }
+
+    .visual-content {
+        padding: 35px;
+    }
+
+    .form-panel {
+        padding: 40px 8%;
+    }
+
+    .visual-caption h2 {
+        font-size: 38px;
+    }
+}
+
+@media(max-width: 650px) {
+    .auth-page {
+        display: flex;
+        flex-direction: column;
+        background: white;
+    }
+
+    .visual-panel {
+        min-height: 235px;
+        height: 235px;
+    }
+
+    .visual-content {
+        min-height: 235px;
+        padding: 22px 25px;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .visual-caption {
+        margin-bottom: 0;
+    }
+
+    .visual-caption .eyebrow {
+        font-size: 9px;
+        margin-bottom: 8px;
+    }
+
+    .visual-caption h2 {
+        font-size: 23px;
+        letter-spacing: -.7px;
+        margin-bottom: 6px;
+    }
+
+    .visual-caption p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .trust-line {
+        display: none;
+    }
+
+    .form-panel {
+        min-height: auto;
+        padding: 40px 25px 45px;
+        align-items: flex-start;
+    }
+
+    .form-content {
+        max-width: 100%;
+    }
+
+    .form-content h1 {
+        font-size: 30px;
+    }
+
+    .form-description {
+        margin-bottom: 28px;
+    }
+
+    .dashboard-main {
+        padding: 35px 18px;
+    }
+
+    .welcome-banner {
+        padding: 32px 25px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 28px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        padding: 0 18px;
+        height: 70px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+/* ==================================
+   PIPECRAFT AUTHENTICATION SYSTEM
+================================== */
+
+const USERS_KEY = "pipecraft_users";
+const SESSION_KEY = "pipecraft_session";
+
+const app = document.getElementById("app");
+
+const loginImage =
+"https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1200&q=85";
+
+const signupImage =
+"https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=85";
+
+
+/* STORAGE HELPERS */
+
+function getUsers() {
+    try {
+        const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+        return Array.isArray(users) ? users : [];
+    } catch {
+        return [];
+    }
+}
+
+function getSession() {
+    try {
+        return JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    } catch {
+        return null;
+    }
+}
+
+function saveSession(user) {
+    localStorage.setItem(SESSION_KEY, JSON.stringify({
+        name: user.name,
+        email: user.email
+    }));
+}
+
+
+/* ROUTING */
+
+function navigate(page) {
+    const route = "#" + page;
+
+    if (location.hash === route) {
+        renderPage(page);
+    } else {
+        location.hash = route;
+    }
+}
+
+function renderPage(page) {
+    const session = getSession();
+
+    if (page === "dashboard") {
+        if (!session) {
+            location.replace("#login");
+            showLogin();
+            return;
+        }
+
+        showDashboard(session);
+        return;
+    }
+
+    if (page === "signup") {
+        showSignup();
+        return;
+    }
+
+    showLogin();
+}
+
+window.addEventListener("hashchange", () => {
+    renderPage(location.hash.replace("#", "") || "login");
+});
+
+
+/* AUTHENTICATION IMAGE AND BRAND */
+
+function authLayout(content, image, heading, description, eyebrow) {
+    return `
+        <main class="auth-page">
+
+            <section class="visual-panel">
+                <img src="${image}" alt="Professional plumbing services"
+                     onerror="this.style.display='none'">
+
+                <div class="visual-overlay"></div>
+
+                <div class="visual-content">
+
+                    <div class="brand">
+                        <div class="brand-icon">P</div>
+                        <div class="brand-name">
+                            Pipe<span>Craft</span>
+                        </div>
+                    </div>
+
+                    <div class="visual-caption">
+                        <div class="eyebrow">${eyebrow}</div>
+                        <h2>${heading}</h2>
+                        <p>${description}</p>
+
+                        <div class="trust-line">
+                            <span class="trust-dot"></span>
+                            Professional service. Lasting solutions.
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="form-panel">
+                <div class="form-content">
+                    ${content}
+
+                    <div class="form-note">
+                        © ${new Date().getFullYear()} PipeCraft. All rights reserved.
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    `;
+}
+
+
+/* LOGIN PAGE */
+
+function showLogin() {
+
+    app.innerHTML = authLayout(`
+
+        <div class="form-topline">CLIENT PORTAL</div>
+
+        <h1>Welcome back.</h1>
+
+        <p class="form-description">
+            Sign in to access your PipeCraft account and
+            enjoy a seamless service experience.
+        </p>
+
+        <form id="loginForm" novalidate>
+
+            <div class="form-group">
+                <label for="loginEmail">Email address</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                >
+
+                <small class="error" id="loginEmailError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+
+                <div class="input-wrap password-wrap">
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                    >
+
+                    <button type="button" class="toggle-password"
+                        data-target="loginPassword">SHOW</button>
+                </div>
+
+                <small class="error" id="loginPasswordError"></small>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Sign In to Your Account →
+            </button>
+
+        </form>
+
+        <div class="form-footer">
+            New to PipeCraft?
+            <button type="button" data-go="signup">
+                Create an account
+            </button>
+        </div>
+
+    `, loginImage,
+    "Plumbing done right. Every single time.",
+    "Reliable plumbing solutions backed by craftsmanship, experience and attention to detail.",
+    "WELCOME TO PIPECRAFT");
+
+    bindPasswordToggles();
+    bindNavigation();
+    bindLoginForm();
+}
+
+
+/* SIGNUP PAGE */
+
+function showSignup() {
+
+    app.innerHTML = authLayout(`
+
+        <div class="form-topline">JOIN PIPECRAFT</div>
+
+        <h1>Create your account.</h1>
+
+        <p class="form-description">
+            Get started with a PipeCraft account.
+            Your next great service experience begins here.
+        </p>
+
+        <form id="signupForm" novalidate>
+
+            <div class="form-group">
+                <label for="signupName">Full name</label>
+
+                <input
+                    type="text"
+                    id="signupName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                >
+
+                <small class="error" id="signupNameError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="signupEmail">Email address</label>
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                >
+
+                <small class="error" id="signupEmailError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="signupPassword">Password</label>
+
+                <div class="input-wrap password-wrap">
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        placeholder="Minimum 8 characters"
+                        autocomplete="new-password"
+                    >
+
+                    <button type="button" class="toggle-password"
+                        data-target="signupPassword">SHOW</button>
+                </div>
+
+                <small class="error" id="signupPasswordError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm password</label>
+
+                <div class="input-wrap password-wrap">
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Enter your password again"
+                        autocomplete="new-password"
+                    >
+
+                    <button type="button" class="toggle-password"
+                        data-target="confirmPassword">SHOW</button>
+                </div>
+
+                <small class="error" id="confirmPasswordError"></small>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Create My Account →
+            </button>
+
+        </form>
+
+        <div class="form-footer">
+            Already have an account?
+            <button type="button" data-go="login">
+                Sign in
+            </button>
+        </div>
+
+    `, signupImage,
+    "Build a better connection with us.",
+    "Join a community that values dependable plumbing, quality workmanship and professional service.",
+    "CREATE YOUR PIPECRAFT ACCOUNT");
+
+    bindPasswordToggles();
+    bindNavigation();
+    bindSignupForm();
+}
+
+
+/* FIELD VALIDATION HELPERS */
+
+function setError(fieldId, errorId, message) {
+    const field = document.getElementById(fieldId);
+    const error = document.getElementById(errorId);
+
+    error.textContent = message;
+    field.classList.toggle("invalid", Boolean(message));
+}
+
+function clearErrors(formId) {
+    const form = document.getElementById(formId);
+
+    form.querySelectorAll(".error").forEach(error => {
+        error.textContent = "";
+    });
+
+    form.querySelectorAll("input").forEach(input => {
+        input.classList.remove("invalid");
+    });
+}
+
+function validEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
+
+/* PASSWORD VISIBILITY */
+
+function bindPasswordToggles() {
+    document.querySelectorAll(".toggle-password").forEach(button => {
+
+        button.addEventListener("click", () => {
+            const input = document.getElementById(button.dataset.target);
+
+            if (!input) return;
+
+            const isHidden = input.type === "password";
+
+            input.type = isHidden ? "text" : "password";
+            button.textContent = isHidden ? "HIDE" : "SHOW";
+        });
+
+    });
+}
+
+
+/* PAGE NAVIGATION BUTTONS */
+
+function bindNavigation() {
+    document.querySelectorAll("[data-go]").forEach(button => {
+        button.addEventListener("click", () => {
+            navigate(button.dataset.go);
+        });
+    });
+}
+
+
+/* SIGNUP LOGIC */
+
+function bindSignupForm() {
+
+    const form = document.getElementById("signupForm");
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+        clearErrors("signupForm");
+
+        const name = document.getElementById("signupName").value.trim();
+        const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+        const password = document.getElementById("signupPassword").value;
+        const confirm = document.getElementById("confirmPassword").value;
+
+        let valid = true;
+
+        if (!name) {
+            setError("signupName", "signupNameError", "Please enter your full name.");
+            valid = false;
+        }
+
+        if (!email) {
+            setError("signupEmail", "signupEmailError", "Email address is required.");
+            valid = false;
+        } else if (!validEmail(email)) {
+            setError("signupEmail", "signupEmailError", "Please enter a valid email address.");
+            valid = false;
+        }
+
+        if (!password) {
+            setError("signupPassword", "signupPasswordError", "Password is required.");
+            valid = false;
+        } else if (password.length < 8) {
+            setError("signupPassword", "signupPasswordError", "Password must be at least 8 characters.");
+            valid = false;
+        }
+
+        if (!confirm) {
+            setError("confirmPassword", "confirmPasswordError", "Please confirm your password.");
+            valid = false;
+        } else if (password !== confirm) {
+            setError("confirmPassword", "confirmPasswordError", "Passwords do not match.");
+            valid = false;
+        }
+
+        if (!valid) return;
+
+        const users = getUsers();
+
+        const existingUser = users.find(user => user.email === email);
+
+        if (existingUser) {
+            setError("signupEmail", "signupEmailError", "This email is already registered.");
+            return;
+        }
+
+        const newUser = {
+            name,
+            email,
+            password
+        };
+
+        try {
+            users.push(newUser);
+            localStorage.setItem(USERS_KEY, JSON.stringify(users));
+
+            saveSession(newUser);
+            navigate("dashboard");
+
+        } catch (error) {
+            setError("signupEmail", "signupEmailError",
+                "Unable to save your account. Please try again.");
+        }
+
+    });
+}
+
+
+/* LOGIN LOGIC */
+
+function bindLoginForm() {
+
+    const form = document.getElementById("loginForm");
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+        clearErrors("loginForm");
+
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        const password = document.getElementById("loginPassword").value;
+
+        let valid = true;
+
+        if (!email) {
+            setError("loginEmail", "loginEmailError", "Email address is required.");
+            valid = false;
+        } else if (!validEmail(email)) {
+            setError("loginEmail", "loginEmailError", "Please enter a valid email address.");
+            valid = false;
+        }
+
+        if (!password) {
+            setError("loginPassword", "loginPasswordError", "Password is required.");
+            valid = false;
+        }
+
+        if (!valid) return;
+
+        const users = getUsers();
+
+        const user = users.find(account =>
+            account.email === email &&
+            account.password === password
+        );
+
+        if (!user) {
+            setError("loginPassword", "loginPasswordError",
+                "Incorrect email or password. Please try again.");
+            return;
+        }
+
+        try {
+            saveSession(user);
+            navigate("dashboard");
+        } catch (error) {
+            setError("loginPassword", "loginPasswordError",
+                "Unable to start your session. Please try again.");
+        }
+
+    });
+}
+
+
+/* DASHBOARD */
+
+function showDashboard(user) {
+
+    app.innerHTML = `
+
+        <main class="dashboard">
+
+            <header class="topbar">
+
+                <div class="brand">
+                    <div class="brand-icon">P</div>
+                    <div class="brand-name">
+                        Pipe<span>Craft</span>
+                    </div>
+                </div>
+
+                <button class="logout-btn" id="logoutBtn">
+                    ↗ Logout
+                </button>
+
+            </header>
+
+            <section class="dashboard-main">
+
+                <div class="welcome-banner">
+
+                    <small>CLIENT DASHBOARD</small>
+
+                    <h1>Welcome, ${escapeHTML(user.name)}!</h1>
+
+                    <p>
+                        We're glad to have you here.
+                        Your PipeCraft account is ready.
+                    </p>
+
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <article class="dashboard-card">
+                        <div class="card-icon">⌂</div>
+                        <h3>Quality Plumbing</h3>
+                        <p>
+                            Professional plumbing solutions
+                            built around quality and reliability.
+                        </p>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <div class="card-icon">✦</div>
+                        <h3>Expert Craftsmanship</h3>
+                        <p>
+                            Every detail matters.
+                            We believe in work done right.
+                        </p>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <div class="card-icon">✓</div>
+                        <h3>Account Active</h3>
+                        <p>
+                            Your account is successfully
+                            registered and signed in.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="dashboard-bottom">
+                    <h3>Your Account Information</h3>
+                    <p><strong>Name:</strong> ${escapeHTML(user.name)}</p>
+                    <p><strong>Email:</strong> ${escapeHTML(user.email)}</p>
+                    <p><strong>Status:</strong> Active</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    `;
+
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+}
+
+
+/* HTML OUTPUT PROTECTION */
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+
+/* LOGOUT */
+
+function logout() {
+    localStorage.removeItem(SESSION_KEY);
+    navigate("login");
+}
+
+
+/* APPLICATION INITIALIZATION */
+
+function initializeApp() {
+
+    const page = location.hash.replace("#", "") || "login";
+
+    renderPage(page);
+}
+
+initializeApp();
+
+</script>
+
+</body>
+</html>
+
