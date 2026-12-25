@@ -2163,7 +2163,8 @@ function showDashboard(user) {
 
 
     // LOGOUT
-    document.getElementById("logoutBtn")?.remove();
+   document.getElementById("logoutBtn")
+    .addEventListener("click", logout);
 
     // Service information
     document.getElementById("serviceInfoBtn")
