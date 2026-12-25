@@ -1300,6 +1300,31 @@ button {
     }
 }
 
+    
+.pc-logout {
+    border: 1px solid #75452d;
+    background: #241711;
+    color: #ffb56e;
+    border-radius: 10px;
+    padding: 11px 15px;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .25s ease;
+}
+
+.pc-logout:hover {
+    background: #f07830;
+    color: #17100b;
+}
+
+@media(max-width: 700px) {
+    .pc-logout {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+}
+
+
 </style>
 </head>
 
@@ -1811,79 +1836,324 @@ function bindLoginForm() {
 
 /* DASHBOARD */
 
+
 function showDashboard(user) {
+
+    const initials = user.name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part[0].toUpperCase())
+        .join("");
 
     app.innerHTML = `
 
-        <main class="dashboard">
+        <main class="pc-dashboard">
 
-            <header class="topbar">
+            <!-- SIDEBAR -->
+            <aside class="pc-sidebar">
 
-                <div class="brand">
-                    <div class="brand-icon">P</div>
-                    <div class="brand-name">
-                        Pipe<span>Craft</span>
+                <div class="pc-logo">
+                    <div class="pc-logo-mark">P</div>
+
+                    <div>
+                        <div class="pc-logo-name">PIPECRAFT</div>
+                        <span class="pc-logo-subtitle">
+                            CLIENT PORTAL
+                        </span>
                     </div>
                 </div>
 
-                <button class="logout-btn" id="logoutBtn">
-                    ↗ Logout
-                </button>
+                <div class="pc-nav-label">MY WORKSPACE</div>
 
-            </header>
+                <nav class="pc-nav">
 
-            <section class="dashboard-main">
+                    <div class="pc-nav-item active">
+                        <span class="pc-nav-icon">▦</span>
+                        Overview
+                    </div>
 
-                <div class="welcome-banner">
+                    <div class="pc-nav-item">
+                        <span class="pc-nav-icon">▣</span>
+                        My Bookings
+                    </div>
 
-                    <small>CLIENT DASHBOARD</small>
+                    <div class="pc-nav-item">
+                        <span class="pc-nav-icon">◷</span>
+                        Service History
+                    </div>
 
-                    <h1>Welcome, ${escapeHTML(user.name)}!</h1>
+                    <div class="pc-nav-item">
+                        <span class="pc-nav-icon">♙</span>
+                        My Profile
+                    </div>
 
-                    <p>
-                        We're glad to have you here.
-                        Your PipeCraft account is ready.
-                    </p>
+                    <div class="pc-nav-item">
+                        <span class="pc-nav-icon">♧</span>
+                        Notifications
+                    </div>
+
+                </nav>
+
+                <div class="pc-nav-label" style="margin-top:30px">
+                    ASSISTANCE
+                </div>
+
+                <div class="pc-nav-item">
+                    <span class="pc-nav-icon">☏</span>
+                    Help & Support
+                </div>
+
+                <div class="pc-sidebar-bottom">
+
+                    <div class="pc-demo-badge">
+                        <span class="pc-demo-dot"></span>
+                        DEMONSTRATION MODE
+                    </div>
+
+                    <div class="pc-user-profile">
+
+                        <div class="pc-avatar">
+                            ${initials}
+                        </div>
+
+                        <div>
+                            <div class="pc-user-name">
+                                ${escapeHTML(user.name)}
+                            </div>
+
+                            <div class="pc-user-role">
+                                Demo Customer
+                            </div>
+                        </div>
+
+                    </div>
 
                 </div>
 
-                <div class="dashboard-grid">
+            </aside>
 
-                    <article class="dashboard-card">
-                        <div class="card-icon">⌂</div>
-                        <h3>Quality Plumbing</h3>
-                        <p>
-                            Professional plumbing solutions
-                            built around quality and reliability.
+
+            <!-- MAIN DASHBOARD -->
+            <section class="pc-main">
+
+                <header class="pc-topbar">
+
+                    <div>
+                        <div class="pc-breadcrumb">
+                            PIPECRAFT / MY ACCOUNT
+                        </div>
+
+                        <h1 class="pc-page-title">
+                            My Dashboard
+                        </h1>
+
+                        <p class="pc-page-description">
+                            Your plumbing services and appointments in one place.
                         </p>
-                    </article>
+                    </div>
 
-                    <article class="dashboard-card">
-                        <div class="card-icon">✦</div>
-                        <h3>Expert Craftsmanship</h3>
+                    <div class="pc-top-actions">
+
+                        <button class="pc-notification"
+                            type="button"
+                            title="Notifications">
+                            ♧
+                        </button>
+
+                        <div class="pc-top-avatar">
+                            ${initials}
+                        </div>
+
+                    </div>
+
+                </header>
+
+
+                <!-- WELCOME BANNER -->
+                <section class="pc-hero">
+
+                    <div class="pc-hero-content">
+
+                        <div class="pc-hero-eyebrow">
+                            ✧ YOUR PERSONAL SERVICE SPACE
+                        </div>
+
+                        <h2>
+                            Welcome back, ${escapeHTML(user.name.split(" ")[0])}.
+                        </h2>
+
                         <p>
-                            Every detail matters.
-                            We believe in work done right.
+                            Your home deserves reliable care.
+                            Stay connected with PipeCraft, manage your
+                            service requests and enjoy professional
+                            plumbing solutions.
                         </p>
-                    </article>
 
-                    <article class="dashboard-card">
-                        <div class="card-icon">✓</div>
-                        <h3>Account Active</h3>
-                        <p>
-                            Your account is successfully
-                            registered and signed in.
-                        </p>
-                    </article>
+                        <button class="pc-book-btn"
+                            type="button"
+                            id="serviceInfoBtn">
 
-                </div>
+                            Explore Our Services
+                            <span>↗</span>
 
-                <div class="dashboard-bottom">
-                    <h3>Your Account Information</h3>
-                    <p><strong>Name:</strong> ${escapeHTML(user.name)}</p>
-                    <p><strong>Email:</strong> ${escapeHTML(user.email)}</p>
-                    <p><strong>Status:</strong> Active</p>
-                </div>
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ACCOUNT STATISTICS -->
+                <section>
+
+                    <div class="pc-section-heading">
+                        <div>
+                            <h3>Your account overview</h3>
+                            <p>A quick look at your service activity.</p>
+                        </div>
+                    </div>
+
+                    <div class="pc-stats-grid">
+
+                        <article class="pc-stat-card">
+
+                            <div class="pc-stat-label">
+                                Total Bookings
+                            </div>
+
+                            <div class="pc-stat-icon">▣</div>
+
+                            <div class="pc-stat-number">00</div>
+
+                            <div class="pc-stat-caption">
+                                All service requests
+                            </div>
+
+                        </article>
+
+
+                        <article class="pc-stat-card">
+
+                            <div class="pc-stat-label">
+                                Completed Services
+                            </div>
+
+                            <div class="pc-stat-icon">✓</div>
+
+                            <div class="pc-stat-number">00</div>
+
+                            <div class="pc-stat-caption">
+                                Successfully completed
+                            </div>
+
+                        </article>
+
+
+                        <article class="pc-stat-card">
+
+                            <div class="pc-stat-label">
+                                Upcoming Appointments
+                            </div>
+
+                            <div class="pc-stat-icon">◷</div>
+
+                            <div class="pc-stat-number">00</div>
+
+                            <div class="pc-stat-caption">
+                                Scheduled services
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- NEXT APPOINTMENT -->
+                <section>
+
+                    <div class="pc-section-heading">
+                        <div>
+                            <h3>Your next appointment</h3>
+                            <p>Here's what's coming up next.</p>
+                        </div>
+                    </div>
+
+                    <div class="pc-appointment">
+
+                        <div class="pc-appointment-top">
+
+                            <h3>Upcoming service appointment</h3>
+
+                            <span class="pc-status">
+                                <span class="pc-status-dot"></span>
+                                No active bookings
+                            </span>
+
+                        </div>
+
+                        <div class="pc-empty">
+
+                            <div class="pc-empty-icon">
+                                ◷
+                            </div>
+
+                            <h4>No upcoming appointments</h4>
+
+                            <p>
+                                You haven't booked a plumbing service yet.
+                                Your upcoming appointments will appear here
+                                once they are scheduled.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ACCOUNT INFORMATION -->
+                <section style="margin-top:25px">
+
+                    <div class="pc-appointment">
+
+                        <div class="pc-section-heading">
+                            <div>
+                                <h3>Account information</h3>
+                                <p>Your registered account details.</p>
+                            </div>
+                        </div>
+
+                        <div class="pc-appointment-details">
+
+                            <div>
+                                <div class="pc-detail-label">
+                                    CUSTOMER NAME
+                                </div>
+
+                                <div class="pc-detail-value">
+                                    ${escapeHTML(user.name)}
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="pc-detail-label">
+                                    EMAIL ADDRESS
+                                </div>
+
+                                <div class="pc-detail-value">
+                                    ${escapeHTML(user.email)}
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
 
             </section>
 
@@ -1891,8 +2161,18 @@ function showDashboard(user) {
 
     `;
 
-    document.getElementById("logoutBtn").addEventListener("click", logout);
+
+    // LOGOUT
+    document.getElementById("logoutBtn")?.remove();
+
+    // Service information
+    document.getElementById("serviceInfoBtn")
+        .addEventListener("click", () => {
+            alert("Service booking will be available in a future update.");
+        });
+
 }
+
 
 
 /* HTML OUTPUT PROTECTION */
