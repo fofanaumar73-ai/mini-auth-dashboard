@@ -1592,6 +1592,116 @@ button {
 }
 
 
+    /* =================================
+   DESKTOP STICKY HAMBURGER MENU
+================================= */
+
+@media (min-width: 701px) {
+
+    .pc-main {
+        overflow: visible;
+    }
+
+    .pc-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 800;
+        background: #ffffff;
+        padding: 16px 0;
+        gap: 22px;
+    }
+
+    .pc-heading {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .pc-menu-toggle {
+        width: 46px;
+        height: 46px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid #e4e8ec;
+        border-radius: 12px;
+        background: #ffffff;
+        cursor: pointer;
+        transition: .25s ease;
+    }
+
+    .pc-menu-toggle:hover {
+        background: #f3f5f7;
+        border-color: #e7a45d;
+    }
+
+    .pc-menu-toggle span {
+        display: block;
+        width: 19px;
+        height: 2px;
+        border-radius: 5px;
+        background: #173b5b;
+        transition: .25s ease;
+    }
+
+    /* Hidden navigation drawer */
+
+    .pc-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1001;
+        width: 285px;
+        height: 100vh;
+        min-height: 100vh;
+        overflow-y: auto;
+        background: #ffffff;
+        box-shadow: 15px 0 45px rgba(20, 40, 60, .12);
+        transform: translateX(-110%);
+        transition: transform .35s ease;
+    }
+
+    .pc-dashboard.pc-menu-open .pc-sidebar {
+        transform: translateX(0);
+    }
+
+    /* Dark overlay behind menu */
+
+    .pc-menu-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: rgba(15, 35, 55, .35);
+        backdrop-filter: blur(3px);
+    }
+
+    .pc-dashboard.pc-menu-open .pc-menu-backdrop {
+        display: block;
+    }
+
+    /* Keep the menu above the overlay */
+
+    .pc-sidebar {
+        z-index: 1001;
+    }
+}
+
+/* Keep desktop hamburger hidden on mobile */
+
+@media (max-width: 700px) {
+    .pc-menu-toggle,
+    .pc-menu-backdrop {
+        display: none !important;
+    }
+}
+    
+
 </style>
 </head>
 
@@ -2199,6 +2309,9 @@ function showDashboard(user) {
                 </div>
 
             </aside>
+
+            <button class="pc-menu-backdrop" id="pcMenuBackdrop"
+    type="button" aria-label="Close navigation menu"></button>
 
 
             <!-- MAIN DASHBOARD -->
