@@ -1593,22 +1593,57 @@ button {
 
 
     /* =================================
-   DESKTOP STICKY HAMBURGER MENU
+   MOBILE STICKY HAMBURGER MENU
 ================================= */
 
+/* Desktop: keep the original sidebar */
 @media (min-width: 701px) {
+    .pc-menu-toggle,
+    .pc-menu-backdrop {
+        display: none !important;
+    }
+}
 
-    .pc-main {
-        overflow: visible;
+/* Mobile navigation */
+@media (max-width: 700px) {
+
+    .pc-dashboard {
+        display: block;
     }
 
     .pc-topbar {
         position: sticky;
         top: 0;
-        z-index: 800;
-        background: #ffffff;
-        padding: 16px 0;
-        gap: 22px;
+        z-index: 900;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 15px;
+        margin: 0 -17px 22px;
+        background: #FFFFFF;
+        border-bottom: 1px solid #E5E9EF;
+        box-shadow: 0 4px 15px rgba(23,59,91,.06);
+    }
+
+    .pc-menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 43px;
+        height: 43px;
+        flex-shrink: 0;
+        border: 1px solid #E5E9EF;
+        border-radius: 11px;
+        background: #FFFFFF;
+    }
+
+    .pc-menu-toggle span {
+        width: 19px;
+        height: 2px;
+        background: #173B5B;
+        border-radius: 5px;
     }
 
     .pc-heading {
@@ -1616,49 +1651,52 @@ button {
         min-width: 0;
     }
 
-    .pc-menu-toggle {
-        width: 46px;
-        height: 46px;
-        flex-shrink: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 6px;
-        border: 1px solid #e4e8ec;
-        border-radius: 12px;
-        background: #ffffff;
-        cursor: pointer;
-        transition: .25s ease;
+    .pc-breadcrumb {
+        font-size: 8px;
+        margin-bottom: 5px;
     }
 
-    .pc-menu-toggle:hover {
-        background: #f3f5f7;
-        border-color: #e7a45d;
+    .pc-page-title {
+        font-size: 19px;
     }
 
-    .pc-menu-toggle span {
-        display: block;
-        width: 19px;
-        height: 2px;
-        border-radius: 5px;
-        background: #173b5b;
-        transition: .25s ease;
+    .pc-page-description {
+        display: none;
     }
 
-    /* Hidden navigation drawer */
+    .pc-top-actions {
+        gap: 7px;
+    }
+
+    .pc-notification,
+    .pc-top-avatar {
+        width: 35px;
+        height: 35px;
+    }
+
+    .pc-logout {
+        padding: 8px 9px;
+        font-size: 9px;
+    }
+
+    /* Slide-out navigation */
 
     .pc-sidebar {
-        position: fixed;
+        position: fixed !important;
         top: 0;
         left: 0;
-        z-index: 1001;
-        width: 285px;
-        height: 100vh;
-        min-height: 100vh;
+        z-index: 1002;
+        width: min(285px, 85vw) !important;
+        min-width: 0 !important;
+        height: 100vh !important;
+        min-height: 100vh !important;
         overflow-y: auto;
-        background: #ffffff;
-        box-shadow: 15px 0 45px rgba(20, 40, 60, .12);
+        padding: 25px 17px !important;
+        display: flex !important;
+        flex-direction: column;
+        background: #FFFFFF !important;
+        border: none !important;
+        box-shadow: 12px 0 40px rgba(23,59,91,.12);
         transform: translateX(-110%);
         transition: transform .35s ease;
     }
@@ -1667,17 +1705,39 @@ button {
         transform: translateX(0);
     }
 
-    /* Dark overlay behind menu */
+    .pc-sidebar .pc-nav-label,
+    .pc-sidebar-bottom {
+        display: block !important;
+    }
+
+    .pc-nav {
+        flex-direction: column !important;
+        overflow: visible !important;
+        gap: 7px;
+    }
+
+    .pc-nav-item {
+        flex: initial !important;
+        padding: 14px 13px !important;
+        font-size: 12px !important;
+        gap: 13px !important;
+    }
+
+    .pc-nav-icon {
+        font-size: 19px !important;
+    }
+
+    /* Background overlay */
 
     .pc-menu-backdrop {
         display: none;
         position: fixed;
         inset: 0;
-        z-index: 1000;
+        z-index: 1001;
         width: 100%;
         height: 100%;
         border: none;
-        background: rgba(15, 35, 55, .35);
+        background: rgba(15,35,55,.4);
         backdrop-filter: blur(3px);
     }
 
@@ -1685,19 +1745,9 @@ button {
         display: block;
     }
 
-    /* Keep the menu above the overlay */
-
-    .pc-sidebar {
-        z-index: 1001;
-    }
-}
-
-/* Keep desktop hamburger hidden on mobile */
-
-@media (max-width: 700px) {
-    .pc-menu-toggle,
-    .pc-menu-backdrop {
-        display: none !important;
+    .pc-main {
+        padding: 0 17px 40px !important;
+        overflow: visible;
     }
 }
     
