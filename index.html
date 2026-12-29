@@ -2378,9 +2378,20 @@ function showDashboard(user) {
     </button>
 
     <div class="pc-heading">
-        <div class="pc-breadcrumb">
-            PIPECRAFT / MY ACCOUNT
-        </div>
+
+    <div class="pc-breadcrumb">
+        PIPECRAFT / MY ACCOUNT
+    </div>
+
+    <h1 class="pc-page-title">
+        My Dashboard
+    </h1>
+
+    <p class="pc-page-description">
+        Your plumbing services and appointments in one place.
+    </p>
+
+</div>
                             PIPECRAFT / MY ACCOUNT
                         </div>
 
@@ -2609,6 +2620,31 @@ function showDashboard(user) {
     // LOGOUT
    document.getElementById("logoutBtn")
     .addEventListener("click", logout);
+
+
+    // MOBILE HAMBURGER MENU
+
+const dashboard = document.querySelector(".pc-dashboard");
+const menuToggle = document.getElementById("pcMenuToggle");
+const menuBackdrop = document.getElementById("pcMenuBackdrop");
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = dashboard.classList.toggle("pc-menu-open");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+});
+
+menuBackdrop.addEventListener("click", () => {
+    dashboard.classList.remove("pc-menu-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+});
+
+document.querySelectorAll(".pc-sidebar .pc-nav-item").forEach(item => {
+    item.addEventListener("click", () => {
+        dashboard.classList.remove("pc-menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
+});
 
     // Service information
     document.getElementById("serviceInfoBtn")
